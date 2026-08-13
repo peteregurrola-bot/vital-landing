@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vital — Atención primaria para la tercera edad en Venezuela</title>
+<meta name="description" content="Vital es una membresía mensual que le da a tus seres queridos mayores en Venezuela una clínica de atención primaria propia — con transporte y visitas a domicilio cuando hagan falta. Estés donde estés, cuidamos de ellos." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#1B2A28; --pine:#16564C; --pine-deep:#0F3D36;
+    --honey:#E39A2E; --honey-soft:#F4C878;
+    --paper:#FBF7EE; --mist:#EAF0EA; --line:#D8DCD2; --muted:#5C6B64;
+    --radius:18px; --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-0.01em;margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  .site-head{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.82);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);}
+  .site-head .bar{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",serif;font-size:23px;font-weight:600;letter-spacing:-0.02em;color:var(--pine-deep);text-decoration:none;}
+  .brand .mark{width:26px;height:26px;flex:0 0 auto;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:16px;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;cursor:pointer;}
+  .btn-primary{background:var(--honey);color:#3a2708;box-shadow:0 1px 0 rgba(0,0,0,.05);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 22px -10px rgba(227,154,46,.75);}
+  .btn-ghost{background:transparent;color:var(--pine-deep);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--pine);background:#fff;}
+  .btn-lg{padding:15px 26px;font-size:17px;}
+  .head-btn{padding:9px 17px;font-size:15px;}
+
+  .hero{position:relative;overflow:hidden;padding:74px 0 68px;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:var(--pine);background:var(--mist);padding:7px 13px;border-radius:999px;margin-bottom:22px;}
+  .hero h1{font-size:clamp(38px,5.2vw,60px);color:var(--pine-deep);}
+  .hero h1 em{font-style:italic;color:var(--honey);font-weight:500;}
+  .hero .lede{margin-top:22px;font-size:20px;color:var(--muted);max-width:42ch;}
+  .hero .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;}
+  .hero .fine{margin-top:18px;font-size:14px;color:var(--muted);}
+
+  .postcard{position:relative;background:linear-gradient(160deg,#134f45,#0f3d36);border-radius:24px;padding:34px;color:#eaf3ef;box-shadow:0 30px 60px -30px rgba(15,61,54,.6);aspect-ratio:1/1.02;display:flex;flex-direction:column;justify-content:space-between;}
+  .postcard .top{display:flex;justify-content:space-between;font-size:14px;color:#a9cabf;letter-spacing:.02em;}
+  .arc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .node{font-size:14px;color:#d7e7e0;}
+  .node .place{display:block;font-family:"Fraunces",serif;font-size:22px;color:#fff;margin-top:2px;}
+  .postcard .foot{font-family:"Fraunces",serif;font-size:20px;line-height:1.28;color:#f3e7cf;}
+  .postcard .foot span{color:var(--honey-soft);}
+  .arc-path{stroke:var(--honey-soft);stroke-width:2;stroke-dasharray:5 7;fill:none;stroke-dashoffset:520;animation:draw 2.2s ease forwards .25s;}
+  .dot{fill:var(--honey-soft);}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s ease forwards;}
+  .d1{animation-delay:.05s;} .d2{animation-delay:.15s;} .d3{animation-delay:.25s;} .d4{animation-delay:.35s;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+
+  .band{padding:72px 0;}
+  .band-mist{background:var(--mist);}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--honey);margin-bottom:16px;}
+  .band h2{font-size:clamp(28px,3.6vw,40px);color:var(--pine-deep);max-width:24ch;}
+
+  .problem .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start;}
+  .problem p{font-size:20px;color:var(--ink);}
+  .problem p + p{margin-top:18px;color:var(--muted);}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .step .num{font-family:"Fraunces",serif;font-size:15px;font-weight:600;color:var(--honey);letter-spacing:.04em;}
+  .step h3{font-size:22px;margin:14px 0 10px;color:var(--pine-deep);}
+  .step p{font-size:16px;color:var(--muted);}
+
+  .included .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start;}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:2px;}
+  .checks li{display:flex;gap:15px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);}
+  .checks li:last-child{border-bottom:none;}
+  .checks .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--mist);display:grid;place-items:center;margin-top:2px;}
+  .checks .ic svg{width:14px;height:14px;stroke:var(--pine);}
+  .checks b{font-weight:600;}
+  .checks span.t{color:var(--muted);font-size:16px;}
+  .incl-note{margin-top:22px;font-size:15px;font-style:italic;color:var(--muted);}
+
+  .founder{background:var(--pine-deep);color:#eaf3ef;}
+  .founder .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center;}
+  .founder .kicker{color:var(--honey-soft);}
+  .founder h2{color:#fff;}
+  .founder p{color:#c8ddd4;font-size:19px;margin-top:18px;}
+
+  .final{text-align:center;padding:88px 0;}
+  .final h2{font-size:clamp(30px,4vw,46px);max-width:20ch;margin:0 auto;color:var(--pine-deep);}
+  .final p{color:var(--muted);margin:18px auto 0;max-width:46ch;}
+  .final .cta-row{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  footer .brand{font-size:19px;}
+
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--pine);outline-offset:3px;border-radius:999px;}
+
+  @media (max-width:860px){
+    .hero .wrap,.problem .wrap,.included .wrap,.founder .wrap{grid-template-columns:1fr;}
+    .postcard{aspect-ratio:auto;}
+    .steps{grid-template-columns:1fr;}
+    .hero{padding:52px 0 48px;}
+    body{font-size:17px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.arc-path{animation:none;opacity:1;transform:none;stroke-dashoffset:0;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3C9 8 5 12 5 18a11 11 0 0 0 22 0c0-6-4-10-11-15Z" fill="#16564C"/>
+        <path d="M16 12v9M11.5 16.5h9" stroke="#F4C878" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      Vital
+    </a>
+    <a class="btn btn-primary head-btn" href="#join">Unirme a la lista</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow reveal d1">Atención primaria para la tercera edad en Venezuela</span>
+        <h1 class="reveal d2">Cuidar a quienes amas en Venezuela no debería ser tan difícil — <em>estés donde estés.</em></h1>
+        <p class="lede reveal d3">Vital es una membresía mensual que le da a tu ser querido mayor una clínica de atención primaria que es suya: chequeos proactivos, manejo de condiciones crónicas, laboratorios y electrocardiograma — con transporte cuando lo necesite y visitas a domicilio cuando su condición lo amerite. Vivas afuera o en Venezuela, sigues su salud de cerca.</p>
+        <div class="cta-row reveal d4">
+          <a class="btn btn-primary btn-lg" href="https://wa.me/19452506640?text=Hola%20Vital%2C%20me%20gustar%C3%ADa%20acceso%20anticipado%20para%20un%20ser%20querido%20en%20Venezuela.">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.34A10 10 0 1 0 12 2Zm5.4 14.1c-.23.65-1.35 1.24-1.86 1.28-.5.05-.97.23-3.28-.68-2.76-1.09-4.5-3.9-4.64-4.08-.14-.19-1.11-1.47-1.11-2.8 0-1.32.7-1.97.94-2.24.23-.27.5-.34.67-.34l.48.01c.16 0 .37-.06.58.44.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47l-.4.46c-.14.14-.28.29-.12.56.16.28.72 1.18 1.54 1.9 1.06.95 1.95 1.24 2.22 1.38.27.14.43.12.58-.07.16-.19.67-.78.85-1.05.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.88.27.14.45.2.52.31.07.11.07.64-.16 1.29Z"/></svg>
+            Obtener acceso anticipado
+          </a>
+          <a class="btn btn-ghost btn-lg" href="mailto:info@vital.com?subject=Vital%20—%20acceso%20anticipado">Pregúntanos lo que quieras</a>
+        </div>
+        <p class="fine reveal d4">Próximo lanzamiento · Todos son bienvenidos, dentro y fuera de Venezuela</p>
+      </div>
+
+      <div class="postcard reveal d3" aria-hidden="true">
+        <svg class="arc-svg" viewBox="0 0 400 420" preserveAspectRatio="none">
+          <path class="arc-path" d="M70 120 C 150 40, 250 40, 330 130"/>
+          <circle class="dot" cx="70" cy="120" r="6"/>
+          <circle class="dot" cx="330" cy="130" r="6"/>
+        </svg>
+        <div class="top">
+          <div class="node">Tú<span class="place">Donde estés</span></div>
+          <div class="node" style="text-align:right">Ellos<span class="place">En Venezuela</span></div>
+        </div>
+        <div class="foot">Una sola membresía.<br/>Un doctor que <span>sabe su nombre</span>, cuidándolos cada mes.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-mist problem">
+    <div class="wrap">
+      <div>
+        <div class="kicker">El problema</div>
+        <h2>Cuidar a un ser querido mayor en Venezuela agota — y nadie debería hacerlo solo.</h2>
+      </div>
+      <div>
+        <p>Más de siete millones de venezolanos emigraron, y muchos dejaron atrás a un padre, un abuelo o un tío que envejece dentro de un sistema de salud que no da abasto. Los que se quedaron viven la otra cara de lo mismo: cuidar a un ser querido mayor —o cuidarse a sí mismos— entre la escasez, las distancias y los costos también desgasta.</p>
+        <p>Estés donde estés, el problema es el mismo: no hay un médico primario que siga su salud mes a mes y que prevenga en lugar de apagar incendios. Esa brecha —entre lo que tu ser querido necesita y lo que el sistema alcanza a dar— es exactamente lo que Vital cierra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker">Cómo funciona</div>
+      <h2>Tres pasos, una sola conversación para empezar.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Inscribe a tu ser querido</h3>
+          <p>Cuéntanos quién es y qué necesita. La inscripción toma una sola conversación — nosotros nos encargamos del resto en Venezuela.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Nos convertimos en su equipo de cuidado</h3>
+          <p>En su clínica, un médico primario maneja su salud de forma proactiva: visitas regulares, seguimiento de condiciones crónicas, laboratorios y electrocardiograma, supervisión de medicamentos — con transporte a la clínica o visita a domicilio cuando haga falta.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Tú te mantienes al tanto</h3>
+          <p>Recibes actualizaciones claras sobre la salud de tu ser querido desde donde estés — siempre con su consentimiento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-mist included">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Qué incluye</div>
+        <h2>Una clínica que es suya, no visitas aisladas.</h2>
+        <p style="color:var(--muted);margin-top:16px;font-size:16px;">Basado en cómo funciona el mejor cuidado preventivo para adultos mayores en EE. UU.</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Un médico primario dedicado</b> — alguien que conoce su historial.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Chequeos preventivos y signos vitales</b> en cada visita.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Manejo de enfermedades crónicas</b> — diabetes, hipertensión y más.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Toma de laboratorios y electrocardiograma en la clínica</b> — sin viajes adicionales.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Transporte a la clínica cuando lo necesite</b> — para que la movilidad no sea un obstáculo.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Visitas a domicilio cuando su condición lo amerite.</b></span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Coordinación de cuidados y referencias</b> a especialistas de confianza cuando se necesite.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Actualizaciones regulares para la familia</b>, dentro y fuera del país.</span></li>
+        </ul>
+        <p class="incl-note">Nos especializamos en la tercera edad, pero no le cerramos las puertas a otros adultos de la familia cuando lo necesiten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band founder">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Por qué Vital</div>
+        <h2>Creado por un médico que hace esto todos los días.</h2>
+      </div>
+      <div>
+        <p>Vital fue fundado por un médico venezolano que gestiona atención primaria preventiva y de riesgo ajustado para adultos mayores dentro del sistema de salud de EE. UU. todos los días. La misma disciplina que mantiene sanos y fuera del hospital a los adultos mayores estadounidenses — reconstruida para nuestras propias familias en Venezuela.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band final" id="join">
+    <div class="wrap">
+      <h2>Tu ser querido merece un médico que lo conozca.</h2>
+      <p>Únete a las primeras familias con acceso anticipado. Cuéntanos sobre tu ser querido y te contactaremos cuando abramos en tu ciudad.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://wa.me/19452506640?text=Hola%20Vital%2C%20me%20gustar%C3%ADa%20acceso%20anticipado%20para%20un%20ser%20querido%20en%20Venezuela.">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.34A10 10 0 1 0 12 2Zm5.4 14.1c-.23.65-1.35 1.24-1.86 1.28-.5.05-.97.23-3.28-.68-2.76-1.09-4.5-3.9-4.64-4.08-.14-.19-1.11-1.47-1.11-2.8 0-1.32.7-1.97.94-2.24.23-.27.5-.34.67-.34l.48.01c.16 0 .37-.06.58.44.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47l-.4.46c-.14.14-.28.29-.12.56.16.28.72 1.18 1.54 1.9 1.06.95 1.95 1.24 2.22 1.38.27.14.43.12.58-.07.16-.19.67-.78.85-1.05.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.88.27.14.45.2.52.31.07.11.07.64-.16 1.29Z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <a class="btn btn-ghost btn-lg" href="mailto:info@vital.com?subject=Vital%20—%20acceso%20anticipado&body=Mi%20ser%20querido%20est%C3%A1%20en%3A%20%0AYo%20vivo%20en%3A%20">Escríbenos por correo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3C9 8 5 12 5 18a11 11 0 0 0 22 0c0-6-4-10-11-15Z" fill="#16564C"/><path d="M16 12v9M11.5 16.5h9" stroke="#F4C878" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Vital
+    </span>
+    <span style="max-width:58ch;">Próximo lanzamiento — una página de acceso anticipado para las familias venezolanas, dentro y fuera del país. Vital ofrece atención primaria por membresía y no es atención de emergencia ni un seguro de salud.</span>
+  </div>
+</footer>
+
+</body>
+</html>

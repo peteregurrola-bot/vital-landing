@@ -46,7 +46,7 @@
   .hero .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;}
   .hero .fine{margin-top:18px;font-size:14px;color:var(--muted);}
 
-  .postcard{position:relative;background:linear-gradient(160deg,#134f45,#0f3d36);border-radius:24px;padding:34px;color:#eaf3ef;box-shadow:0 30px 60px -30px rgba(15,61,54,.6);aspect-ratio:1/1.02;display:flex;flex-direction:column;justify-content:space-between;}
+  .postcard{position:relative;background:linear-gradient(160deg,#134f45,#0f3d36);border-radius:24px;padding:34px;color:#eaf3ef;box-shadow:0 30px 60px -30px rgba(15,61,54,.6);min-height:500px;display:flex;flex-direction:column;justify-content:space-between;}
   .postcard .top{display:flex;justify-content:space-between;font-size:14px;color:#a9cabf;letter-spacing:.02em;}
   .arc-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
   .node{font-size:14px;color:#d7e7e0;}
@@ -104,7 +104,7 @@
 
   @media (max-width:860px){
     .hero .wrap,.problem .wrap,.included .wrap,.founder .wrap{grid-template-columns:1fr;}
-    .postcard{aspect-ratio:auto;}
+    .postcard{aspect-ratio:auto;min-height:auto;}
     .steps{grid-template-columns:1fr;}
     .hero{padding:52px 0 48px;}
     body{font-size:17px;}
@@ -205,15 +205,16 @@
       <div>
         <div class="kicker">Qué incluye</div>
         <h2>Una clínica que es suya, no visitas aisladas.</h2>
-        <p style="color:var(--muted);margin-top:16px;font-size:16px;">Basado en cómo funciona el mejor cuidado preventivo para adultos mayores en EE. UU.</p>
+        <p style="color:var(--muted);margin-top:16px;font-size:16px;">Basado en las mejores prácticas de atención preventiva para adultos mayores.</p>
       </div>
       <div>
         <ul class="checks">
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Un médico primario dedicado</b> — alguien que conoce su historial.</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Chequeos preventivos y signos vitales</b> en cada visita.</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Manejo de enfermedades crónicas</b> — diabetes, hipertensión y más.</span></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Toma de laboratorios y electrocardiograma en la clínica</b> — sin viajes adicionales.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Acceso a laboratorios y estudios</b> — EKG, ecografías, uroanálisis y mucho más.</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Transporte a la clínica cuando lo necesite</b> — para que la movilidad no sea un obstáculo.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Medicamentos disponibles en la clínica</b> — cuando los necesites, sin tener que ir de farmacia en farmacia.</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Visitas a domicilio cuando su condición lo amerite.</b></span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Coordinación de cuidados y referencias</b> a especialistas de confianza cuando se necesite.</span></li>
           <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t"><b>Actualizaciones regulares para la familia</b>, dentro y fuera del país.</span></li>
